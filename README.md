@@ -4,6 +4,8 @@
 
 ![PhotoFind: photo in, product out, one-click ecommerce search](docs/screenshot-photofind-en.png)
 
+![demo](docs/demo.gif)
+
 macOS desktop app that **finds products on ecommerce sites from a photo**: AI vision identifies the item (name, brand, keywords), then one-click search on Amazon, eBay, AliExpress, Google Shopping and more. BoduareLabs ©. Runs on **Catalina (10.15)** and later. **Offline-first**: local vision via Ollama, no account.
 
 *Window: photo + preview, identified product, shop buttons, local history (mockup faithful to the tkinter code).*
@@ -12,8 +14,7 @@ macOS desktop app that **finds products on ecommerce sites from a photo**: AI vi
 
 - 📷 Photo in (PNG/JPG/GIF/WebP) with preview — resized on-device with `sips`
 - 🧠 AI vision: local model (Ollama + `qwen2.5-vl`/`llava`) or cloud (Claude, OpenAI-compatible)
-- 🛒 One-click search on 8 shops: Google Shopping, Amazon.it, eBay.it, AliExpress, idealo.it, Trovaprezzi, Subito.it, Vinted — or "open all" at once
-- ➕ Custom sites: add your own (e.g. Gumtree UK, leboncoin France) — name + search URL with {q} for the query, saved in config.json
+- 🛒 One-click search on 6 shops: Google Shopping, Amazon.it, eBay.it, AliExpress, idealo.it, Trovaprezzi — or "open all" at once
 - 🕘 Local search history (JSON in `lavoro/`, max 200 entries)
 - 🐍 Stdlib Python 3.8 + tkinter only: zero dependencies, runs on Catalina
 
@@ -64,17 +65,8 @@ security add-generic-password -s photofind-llm -a api-key -w THE-KEY
 | AliExpress | aliexpress.com |
 | idealo.it | idealo.it |
 | Trovaprezzi | trovaprezzi.it |
-| Subito.it | subito.it |
-| Vinted | vinted.it |
 
 Only public search URLs are opened in your browser — no accounts linked, no tracking by the app.
-
-## Custom sites
-
-**Custom sites…** button: type the site name and its search URL, with `{q}` where the query goes. Saved in `config.json`, the button appears with the built-ins. Examples:
-
-- Gumtree (UK): `https://www.gumtree.com/search?search_category=all&q={q}`
-- leboncoin (France): `https://www.leboncoin.fr/recherche?text={q}`
 
 ## Privacy
 
