@@ -26,9 +26,10 @@ TITOLO = "PhotoFind — cerca prodotti da una foto"
 
 
 class App:
-    def __init__(self, root, cfg):
+    def __init__(self, root, cfg, cfg_path="config.json"):
         self.root = root
         self.cfg = cfg
+        self.cfg_path = cfg_path
         self.foto = None
         self.info = None
         self.coda = queue.Queue()
@@ -68,16 +69,14 @@ class App:
                                                           pady=(6, 0))
         self.shop_frame = tk.Frame(dx)
         self.shop_frame.pack(fill="x", pady=4)
-        self.shop_btns = []
-        for s in cfg.get("shops", []):
-            if s in shops.SHOPS:
-                b = tk.Button(self.shop_frame, text=shops.SHOPS[s][0],
-                              command=lambda s=s: self.apri(s),
-                              state="disabled", width=14)
-                b.pack(side="left", padx=3, pady=3)
-                self.shop_btns.append(b)
-        tk.Button(dx, text="Apri tutti gli shop",
-                  command=self.apri_tutti).pack(anchor="w", pady=4)
+        self.shop_btns = []  # [(bottone, etichetta, template)]
+        self.ricostruisci_shop()
+        riga = tk.Frame(dx)
+        riga.pack(fill="x", pady=4)
+        tk.Button(riga, text="Apri tutti gli shop",
+                  command=self.apri_tutti).pack(side="left")
+        tk.Button(riga, text="Siti personalizzati…",
+                  command=self.siti_custom).pack(side="left", padx=8)
 
         tk.Label(root, text="Storico:",
                  font=("TkDefaultFont", 11, "bold")).pack(anchor="w",
@@ -106,7 +105,7 @@ class App:
         self.percorso_var.set(os.path.basename(p))
         self.mostra_anteprima(p)
         self.btn_id.config(state="normal")
-        for b in self.shop_btns:
+        for b, _, _ in self.shop_btns:
             b.config(state="disabled")
 
     def mostra_anteprima(self, path):
@@ -180,7 +179,7 @@ class App:
         self.risultato.delete("1.0", "end")
         self.risultato.insert("end", "\n".join(righe))
         self.risultato.config(state="disabled")
-        for b in self.shop_btns:
+        for b, _, _ in self.shop_btns:
             b.config(state="normal")
         self.btn_id.config(state="normal")
         self.stato_var.set("trovato: %s" % shops.query_for(info))
@@ -191,20 +190,95 @@ class App:
         self.ricarica_storico()
 
     # -- shop -------------------------------------------------------------
-    def apri(self, shop):
+    def apri(self, tpl, etichetta):
         if not self.info:
             return
-        webbrowser.open(shops.url(shop, shops.query_for(self.info)))
-        self.stato_var.set("aperto %s" % shops.SHOPS[shop][0])
+        webbrowser.open(shops.url_tpl(tpl, shops.query_for(self.info)))
+        self.stato_var.set("aperto %s" % etichetta)
 
     def apri_tutti(self):
         if not self.info:
             messagebox.showinfo("PhotoFind",
                                 "prima identifica un prodotto da una foto")
             return
-        for s in self.cfg.get("shops", []):
-            if s in shops.SHOPS:
-                webbrowser.open(shops.url(s, shops.query_for(self.info)))
+        for _, _, tpl in shops.all_buttons(self.cfg):
+            webbrowser.open(shops.url_tpl(tpl, shops.query_for(self.info)))
+
+    def ricostruisci_shop(self):
+        for w in self.shop_frame.winfo_children():
+            w.destroy()
+        self.shop_btns = []
+        for _, etichetta, tpl in shops.all_buttons(self.cfg):
+            b = tk.Button(self.shop_frame, text=etichetta,
+                          command=lambda t=tpl, e=etichetta: self.apri(t, e),
+                          state="normal" if self.info else "disabled",
+                          width=14)
+            b.pack(side="left", padx=3, pady=3)
+            self.shop_btns.append((b, etichetta, tpl))
+
+    def siti_custom(self):
+        win = tk.Toplevel(self.root)
+        win.title("Siti personalizzati")
+        win.geometry("560x400")
+        tk.Label(win, text="Nome sito:").pack(anchor="w", padx=10,
+                                              pady=(8, 0))
+        e_nome = tk.Entry(win)
+        e_nome.pack(fill="x", padx=10)
+        tk.Label(win, text="URL di ricerca ({q} = la query):").pack(
+            anchor="w", padx=10, pady=(8, 0))
+        e_url = tk.Entry(win)
+        e_url.pack(fill="x", padx=10)
+        e_url.insert(0, "https://www.esempio.com/cerca?q={q}")
+        tk.Label(win, wraplength=540, justify="left", fg="gray",
+                 text="Esempi: Gumtree (UK) "
+                 "https://www.gumtree.com/search?search_category=all&q={q} "
+                 "· leboncoin (FR) "
+                 "https://www.leboncoin.fr/recherche?text={q}").pack(
+                     fill="x", padx=10, pady=(4, 0))
+        lista = tk.Listbox(win)
+        lista.pack(fill="both", expand=True, padx=10, pady=8)
+
+        def refresh():
+            lista.delete(0, "end")
+            for c in self.cfg.get("custom_shops", []):
+                lista.insert("end", "%s → %s" % (c.get("name"),
+                                                 c.get("url")))
+
+        def salva():
+            config.save(self.cfg_path, self.cfg)
+            refresh()
+            self.ricostruisci_shop()
+
+        def aggiungi():
+            nome = e_nome.get().strip()
+            url = e_url.get().strip()
+            if (not nome or "{q}" not in url
+                    or not url.startswith(("http://", "https://"))):
+                messagebox.showwarning(
+                    "PhotoFind",
+                    "servono nome + URL http(s) con {q} al posto della query")
+                return
+            self.cfg.setdefault("custom_shops", []).append(
+                {"name": nome, "url": url})
+            salva()
+            e_nome.delete(0, "end")
+            e_url.delete(0, "end")
+
+        def elimina():
+            sel = lista.curselection()
+            if not sel:
+                return
+            del self.cfg.get("custom_shops", [])[sel[0]]
+            salva()
+
+        fr = tk.Frame(win)
+        fr.pack(fill="x", padx=10, pady=(0, 10))
+        tk.Button(fr, text="Aggiungi", command=aggiungi).pack(side="left")
+        tk.Button(fr, text="Elimina", command=elimina).pack(side="left",
+                                                            padx=8)
+        tk.Button(fr, text="Chiudi",
+                  command=win.destroy).pack(side="right")
+        refresh()
 
     def ricarica_storico(self):
         self.storico.delete(0, "end")
@@ -220,7 +294,7 @@ def main():
                       else "config-esempio-ollama.json")
     cfg["_llm_key"] = config.llm_key(cfg)
     root = tk.Tk()
-    App(root, cfg)
+    App(root, cfg, "config.json")
     root.mainloop()
 
 
