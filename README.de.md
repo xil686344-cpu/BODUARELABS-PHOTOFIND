@@ -4,6 +4,8 @@
 
 ![PhotoFind: Foto rein, Produkt raus, E-Commerce-Suche per Klick](docs/screenshot-photofind-de.png)
 
+![demo](docs/demo.gif)
+
 macOS-App, **die Produkte auf E-Commerce-Seiten per Foto findet**: Die KI-Vision erkennt den Artikel (Name, Marke, Schlüsselwörter), dann One-Klick-Suche auf Amazon, eBay, AliExpress, Google Shopping u.v.m. BoduareLabs ©. Läuft ab **Catalina (10.15)**. **Zuerst offline**: lokale Vision via Ollama, kein Konto.
 
 *Fenster: Foto + Vorschau, erkanntes Produkt, Shop-Buttons, lokaler Verlauf (Mockup nah am tkinter-Code).*
@@ -12,8 +14,7 @@ macOS-App, **die Produkte auf E-Commerce-Seiten per Foto findet**: Die KI-Vision
 
 - 📷 Foto rein (PNG/JPG/GIF/WebP) mit Vorschau — auf dem Mac verkleinert mit `sips`
 - 🧠 KI-Vision: lokales Modell (Ollama + `qwen2.5-vl`/`llava`) oder Cloud (Claude, OpenAI-kompatibel)
-- 🛒 One-Klick-Suche in 8 Shops: Google Shopping, Amazon.it, eBay.it, AliExpress, idealo.it, Trovaprezzi, Subito.it, Vinted — oder alle auf einmal öffnen
-- ➕ Eigene Seiten: füge deine hinzu (z. B. Gumtree UK, leboncoin Frankreich) — Name + Such-URL mit {q} statt der Abfrage, gespeichert in config.json
+- 🛒 One-Klick-Suche in 6 Shops: Google Shopping, Amazon.it, eBay.it, AliExpress, idealo.it, Trovaprezzi — oder alle auf einmal öffnen
 - 🕘 Lokaler Suchverlauf (JSON in `lavoro/`, max. 200 Einträge)
 - 🐍 Nur Stdlib-Python 3.8 + tkinter: null Abhängigkeiten, läuft auf Catalina
 
@@ -64,17 +65,8 @@ security add-generic-password -s photofind-llm -a api-key -w DER-SCHLÜSSEL
 | AliExpress | aliexpress.com |
 | idealo.it | idealo.it |
 | Trovaprezzi | trovaprezzi.it |
-| Subito.it | subito.it |
-| Vinted | vinted.it |
 
 Im Browser öffnen sich nur öffentliche Such-URLs — keine verknüpften Konten, kein Tracking durch die App.
-
-## Eigene Seiten
-
-Schaltfläche **Eigene Seiten…**: Name der Seite und ihre Such-URL eingeben, mit `{q}` statt der Abfrage. Gespeichert in `config.json`, die Buttons erscheinen bei den anderen. Beispiele:
-
-- Gumtree (UK): `https://www.gumtree.com/search?search_category=all&q={q}`
-- leboncoin (Frankreich): `https://www.leboncoin.fr/recherche?text={q}`
 
 ## Datenschutz
 
