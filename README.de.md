@@ -12,7 +12,7 @@ macOS-App, **die Produkte auf E-Commerce-Seiten per Foto findet**: Die KI-Vision
 
 - 📷 Foto rein (PNG/JPG/GIF/WebP) mit Vorschau — auf dem Mac verkleinert mit `sips`
 - 🧠 KI-Vision: lokales Modell (Ollama + `qwen2.5-vl`/`llava`) oder Cloud (Claude, OpenAI-kompatibel)
-- 🛒 One-Klick-Suche in 6 Shops: Google Shopping, Amazon.it, eBay.it, AliExpress, idealo.it, Trovaprezzi — oder alle auf einmal öffnen
+- 🛒 One-Klick-Suche in 8 Shops: Google Shopping, Amazon.it, eBay.it, AliExpress, idealo.it, Trovaprezzi, Subito.it, Vinted — oder alle auf einmal öffnen
 - 🕘 Lokaler Suchverlauf (JSON in `lavoro/`, max. 200 Einträge)
 - 🐍 Nur Stdlib-Python 3.8 + tkinter: null Abhängigkeiten, läuft auf Catalina
 
@@ -63,6 +63,8 @@ security add-generic-password -s photofind-llm -a api-key -w DER-SCHLÜSSEL
 | AliExpress | aliexpress.com |
 | idealo.it | idealo.it |
 | Trovaprezzi | trovaprezzi.it |
+| Subito.it | subito.it |
+| Vinted | vinted.it |
 
 Im Browser öffnen sich nur öffentliche Such-URLs — keine verknüpften Konten, kein Tracking durch die App.
 
