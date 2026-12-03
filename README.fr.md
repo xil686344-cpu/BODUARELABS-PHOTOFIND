@@ -6,7 +6,7 @@
 
 ![Démo PhotoFind : ouvrez, identifiez, cherchez, historique — pas à pas](docs/demo-photofind-fr.gif)
 
-App macOS **qui trouve des produits sur les sites ecommerce depuis une photo** : la vision IA identifie l'objet (nom, marque, mots-clés), puis recherche en un clic sur Amazon, eBay, AliExpress, Google Shopping et plus. BoduareLabs ©. Fonctionne sur **Catalina (10.15)** et versions suivantes. **D'abord hors ligne** : vision locale via Ollama, pas de compte.
+App macOS **qui trouve des produits sur les sites ecommerce depuis une photo** : la vision IA identifie l'objet (nom, marque, mots-clés), puis recherche en un clic sur Amazon, eBay, AliExpress, Google Shopping et plus. BoduareLabs ©. Fonctionne sur **Catalina (10.15)** et versions suivantes — **Monterey (12)** sur Mac Pro 2013 (Trashcan) inclus. **D'abord hors ligne** : vision locale via Ollama, pas de compte.
 
 *Fenêtre : photo + aperçu, produit identifié, boutons boutiques, historique local (maquette fidèle au code tkinter).*
 
@@ -20,7 +20,7 @@ App macOS **qui trouve des produits sur les sites ecommerce depuis une photo** :
 
 ## Prérequis
 
-- macOS **Catalina (10.15)** ou supérieur, Python 3.8+
+- macOS **Catalina (10.15)** ou supérieur (**Monterey (12)** sur Mac Pro 2013 inclus), Python 3.8+
 - Un fournisseur de vision (choisissez-en un) :
   - **Local (gratuit, hors ligne)** : [Ollama](https://ollama.com) + `ollama pull qwen2.5-vl:7b`
   - **Cloud (plus précis)** : clé API Anthropic ou OpenAI-compatible
@@ -71,6 +71,16 @@ Seules des URL publiques de recherche s'ouvrent dans votre navigateur — aucun 
 ## Confidentialité
 
 La photo n'est envoyée qu'au fournisseur choisi en config (local = reste sur votre Mac). Les boutiques s'ouvrent comme de simples recherches dans le navigateur. Docs internes en italien (voir `docs/VISIONE-LOCALE.md`).
+
+## Monterey sur Mac Pro 2013 (Trashcan) : TIPS et SOLUTIONS
+
+Pensé pour ce Mac : **Mac Pro 2013 (MacPro6,1, Trashcan) — Xeon 6 cœurs, 64 Go de RAM, double AMD FirePro D500 — sous macOS Monterey (12.x)**, le dernier macOS officiel pour cette machine. Catalina reste pris en charge : ci-dessous des notes pour Monterey.
+
+- **Bon Python** : installe Python 3.11/3.12 Intel 64 bits depuis python.org (NI le Python système NI les builds ARM). Test : `python3 -c "import tkinter; print('ok')"`.
+- **Lancement** : `python3 photofind.py` depuis le Terminal. Si la fenêtre reste blanche, relance depuis le Terminal pour lire l'erreur.
+- **IA locale sur CPU** : les D500 n'accélèrent pas les modèles — tout tourne sur le CPU 6 cœurs. Avec 64 Go garde navigateur + modèle ouverts : modèles 7B (`ollama pull qwen2.5-vl:7b`) ; la première réponse est lente, c'est normal.
+- **Autorisations** : au premier lancement, autorise Micro/Accès complet au disque dans Réglages Système → Confidentialité et Sécurité si demandé.
+- **WORKAROUND pour `.command`** : GitHub retire le bit exécutable → `chmod +x *.command` avant le double-clic.
 
 ## Licence
 
