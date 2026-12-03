@@ -4,7 +4,7 @@
 
 ![PhotoFind: photo in, product out, one-click ecommerce search](docs/screenshot-photofind-en.png)
 
-![demo](docs/demo.gif)
+![PhotoFind demo: open, identify, search, history — step by step](docs/demo-photofind-en.gif)
 
 macOS desktop app that **finds products on ecommerce sites from a photo**: AI vision identifies the item (name, brand, keywords), then one-click search on Amazon, eBay, AliExpress, Google Shopping and more. BoduareLabs ©. Runs on **Catalina (10.15)** and later. **Offline-first**: local vision via Ollama, no account.
 
