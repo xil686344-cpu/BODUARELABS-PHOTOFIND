@@ -13,6 +13,7 @@ App macOS **que encuentra productos en sitios ecommerce desde una foto**: la vis
 - 📷 Foto dentro (PNG/JPG/GIF/WebP) con vista previa — redimensionada en el Mac con `sips`
 - 🧠 Visión AI: modelo local (Ollama + `qwen2.5-vl`/`llava`) o nube (Claude, OpenAI-compatible)
 - 🛒 Búsqueda en un clic en 8 tiendas: Google Shopping, Amazon.it, eBay.it, AliExpress, idealo.it, Trovaprezzi, Subito.it, Vinted — o "abrir todas" a la vez
+- ➕ Sitios personalizados: añade los tuyos (p. ej. Gumtree UK, leboncoin Francia) — nombre + URL de búsqueda con {q} en lugar de la consulta, guardados en config.json
 - 🕘 Historial local de búsquedas (JSON en `lavoro/`, máx. 200 entradas)
 - 🐍 Solo stdlib Python 3.8 + tkinter: cero dependencias, funciona en Catalina
 
@@ -67,6 +68,13 @@ security add-generic-password -s photofind-llm -a api-key -w LA-CLAVE
 | Vinted | vinted.it |
 
 En el navegador solo se abren URL públicas de búsqueda — sin cuentas vinculadas, sin rastreo por la app.
+
+## Sitios personalizados
+
+Botón **Sitios personalizados…**: escribe el nombre del sitio y su URL de búsqueda, con `{q}` en lugar de la consulta. Guardados en `config.json`, los botones aparecen con los demás. Ejemplos:
+
+- Gumtree (UK): `https://www.gumtree.com/search?search_category=all&q={q}`
+- leboncoin (Francia): `https://www.leboncoin.fr/recherche?text={q}`
 
 ## Privacidad
 
