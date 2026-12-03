@@ -34,3 +34,32 @@ def url(shop, query):
     """URL completo per uno shop. Solleva KeyError se shop sconosciuto."""
     _, tpl = SHOPS[shop]
     return tpl.format(q=urllib.parse.quote_plus(query))
+
+
+def url_tpl(tpl, query):
+    """URL completo da un template personalizzato (deve contenere {q})."""
+    return tpl.format(q=urllib.parse.quote_plus(query))
+
+
+def custom_list(cfg):
+    """Siti personalizzati da config: [(nome, template)] già validati."""
+    out = []
+    for c in cfg.get("custom_shops") or []:
+        try:
+            name = str(c.get("name", "")).strip()
+            tpl = str(c.get("url", "")).strip()
+        except AttributeError:
+            continue
+        if (name and "{q}" in tpl
+                and tpl.startswith(("http://", "https://"))):
+            out.append((name, tpl))
+    return out
+
+
+def all_buttons(cfg):
+    """[(chiave, etichetta, template)]: shop integrati attivi + personalizzati."""
+    std = [(k, SHOPS[k][0], SHOPS[k][1])
+           for k in cfg.get("shops", []) if k in SHOPS]
+    cust = [("custom:%d" % i, name, tpl)
+            for i, (name, tpl) in enumerate(custom_list(cfg))]
+    return std + cust
