@@ -6,7 +6,7 @@
 
 ![Demo PhotoFind: apri, identifica, cerca, storico — passo passo](docs/demo-photofind-it.gif)
 
-App macOS **che trova prodotti sui siti ecommerce da una foto**: la visione AI identifica l'oggetto (nome, marca, parole chiave), poi ricerca one-click su Amazon, eBay, AliExpress, Google Shopping e altri. BoduareLabs ©. Gira su **Catalina (10.15)** in poi. **Prima offline**: visione locale via Ollama, niente account.
+App macOS **che trova prodotti sui siti ecommerce da una foto**: la visione AI identifica l'oggetto (nome, marca, parole chiave), poi ricerca one-click su Amazon, eBay, AliExpress, Google Shopping e altri. BoduareLabs ©. Gira su **Catalina (10.15)** in poi — **Monterey (12)** su Mac Pro 2013 (Trashcan) incluso. **Prima offline**: visione locale via Ollama, niente account.
 
 *Finestra: foto + anteprima, prodotto identificato, bottoni shop, storico locale (mockup fedele al codice tkinter).*
 
@@ -16,11 +16,11 @@ App macOS **che trova prodotti sui siti ecommerce da una foto**: la visione AI i
 - 🧠 Visione AI: modello locale (Ollama + `qwen2.5-vl`/`llava`) o cloud (Claude, OpenAI-compatibile)
 - 🛒 Ricerca one-click su 6 shop: Google Shopping, Amazon.it, eBay.it, AliExpress, idealo.it, Trovaprezzi — o "apri tutti" insieme
 - 🕘 Storico ricerche locale (JSON in `lavoro/`, max 200 voci)
-- 🐍 Solo stdlib Python 3.8 + tkinter: zero dipendenze, gira su Catalina
+- 🐍 Solo stdlib Python 3.8 + tkinter: zero dipendenze, gira su Catalina e Monterey (Mac Pro 2013 incluso)
 
 ## Requisiti
 
-- macOS **Catalina (10.15)** o superiore, Python 3.8+
+- macOS **Catalina (10.15)** o superiore (**Monterey (12)** su Mac Pro 2013 incluso), Python 3.8+
 - Un gestore di visione (scegline uno):
   - **Locale (gratis, offline)**: [Ollama](https://ollama.com) + `ollama pull qwen2.5-vl:7b`
   - **Cloud (più preciso)**: chiave API Anthropic o OpenAI-compatibile
@@ -71,6 +71,16 @@ Nel browser si aprono solo URL di ricerca pubblici — niente account collegati,
 ## Privacy
 
 La foto viene inviata solo al gestore scelto in config (locale = resta sul tuo Mac). Gli shop si aprono come semplici ricerche nel browser.
+
+## Monterey su Mac Pro 2013 (Trashcan): TIPS e WORKAROUND
+
+Pensato per questo Mac: **Mac Pro 2013 (MacPro6,1, Trashcan) — Xeon 6-core, 64 GB di RAM, doppia AMD FirePro D500 — con macOS Monterey (12.x)**, l'ultimo macOS ufficiale per questa macchina. Catalina resta supportata: sotto trovi note aggiuntive per Monterey.
+
+- **Python giusto**: installa Python 3.11/3.12 Intel a 64 bit da python.org (NON il Python di sistema, NON build ARM). Prova: `python3 -c "import tkinter; print('ok')"`.
+- **Avvio**: `python3 photofind.py` da Terminale. Se la finestra resta bianca, rilancia da Terminale per leggere l'errore.
+- **AI locale su CPU**: le D500 non accelerano i modelli — tutto gira sul 6-core. Con 64 GB tieni aperti browser + modello: usa modelli da 7B (`ollama pull qwen2.5-vl:7b`); la prima risposta è lenta, è normale.
+- **Permessi**: al primo avvio consenti Microfono/Accesso completo al disco in Impostazioni di Sistema → Privacy e Sicurezza, se richiesti.
+- **WORKAROUND `.command`**: i file da GitHub perdono il permesso di esecuzione → `chmod +x *.command` prima del doppio clic.
 
 ## Licenza
 
