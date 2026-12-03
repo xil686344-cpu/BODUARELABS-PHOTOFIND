@@ -12,7 +12,7 @@ macOS desktop app that **finds products on ecommerce sites from a photo**: AI vi
 
 - 📷 Photo in (PNG/JPG/GIF/WebP) with preview — resized on-device with `sips`
 - 🧠 AI vision: local model (Ollama + `qwen2.5-vl`/`llava`) or cloud (Claude, OpenAI-compatible)
-- 🛒 One-click search on 6 shops: Google Shopping, Amazon.it, eBay.it, AliExpress, idealo.it, Trovaprezzi — or "open all" at once
+- 🛒 One-click search on 8 shops: Google Shopping, Amazon.it, eBay.it, AliExpress, idealo.it, Trovaprezzi, Subito.it, Vinted — or "open all" at once
 - 🕘 Local search history (JSON in `lavoro/`, max 200 entries)
 - 🐍 Stdlib Python 3.8 + tkinter only: zero dependencies, runs on Catalina
 
@@ -63,6 +63,8 @@ security add-generic-password -s photofind-llm -a api-key -w THE-KEY
 | AliExpress | aliexpress.com |
 | idealo.it | idealo.it |
 | Trovaprezzi | trovaprezzi.it |
+| Subito.it | subito.it |
+| Vinted | vinted.it |
 
 Only public search URLs are opened in your browser — no accounts linked, no tracking by the app.
 
