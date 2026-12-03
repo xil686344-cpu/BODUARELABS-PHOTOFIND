@@ -4,6 +4,8 @@
 
 ![PhotoFind: foto dentro, prodotto fuori, ricerca ecommerce one-click](docs/screenshot-photofind-it.png)
 
+![demo](docs/demo.gif)
+
 App macOS **che trova prodotti sui siti ecommerce da una foto**: la visione AI identifica l'oggetto (nome, marca, parole chiave), poi ricerca one-click su Amazon, eBay, AliExpress, Google Shopping e altri. BoduareLabs ©. Gira su **Catalina (10.15)** in poi. **Prima offline**: visione locale via Ollama, niente account.
 
 *Finestra: foto + anteprima, prodotto identificato, bottoni shop, storico locale (mockup fedele al codice tkinter).*
@@ -12,8 +14,7 @@ App macOS **che trova prodotti sui siti ecommerce da una foto**: la visione AI i
 
 - 📷 Foto dentro (PNG/JPG/GIF/WebP) con anteprima — ridimensionata sul Mac con `sips`
 - 🧠 Visione AI: modello locale (Ollama + `qwen2.5-vl`/`llava`) o cloud (Claude, OpenAI-compatibile)
-- 🛒 Ricerca one-click su 8 shop: Google Shopping, Amazon.it, eBay.it, AliExpress, idealo.it, Trovaprezzi, Subito.it, Vinted — o "apri tutti" insieme
-- ➕ Siti personalizzati: aggiungi i tuoi (es. Gumtree UK, leboncoin Francia) — nome + URL di ricerca con {q} al posto della query, salvati in config.json
+- 🛒 Ricerca one-click su 6 shop: Google Shopping, Amazon.it, eBay.it, AliExpress, idealo.it, Trovaprezzi — o "apri tutti" insieme
 - 🕘 Storico ricerche locale (JSON in `lavoro/`, max 200 voci)
 - 🐍 Solo stdlib Python 3.8 + tkinter: zero dipendenze, gira su Catalina
 
@@ -64,17 +65,8 @@ security add-generic-password -s photofind-llm -a api-key -w LA-CHIAVE
 | AliExpress | aliexpress.com |
 | idealo.it | idealo.it |
 | Trovaprezzi | trovaprezzi.it |
-| Subito.it | subito.it |
-| Vinted | vinted.it |
 
 Nel browser si aprono solo URL di ricerca pubblici — niente account collegati, niente tracciamento dall'app.
-
-## Siti personalizzati
-
-Bottone **Siti personalizzati…**: scrivi il nome del sito e il suo URL di ricerca, con `{q}` al posto della query. Salvati in `config.json`, i bottoni compaiono insieme agli altri. Esempi:
-
-- Gumtree (UK): `https://www.gumtree.com/search?search_category=all&q={q}`
-- leboncoin (Francia): `https://www.leboncoin.fr/recherche?text={q}`
 
 ## Privacy
 
