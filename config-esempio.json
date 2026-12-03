@@ -3,7 +3,7 @@
   "model": "claude-sonnet-4-20250514",
   "max_tokens_risposta": 800,
   "foto_max_px": 1024,
-  "shops": ["google", "amazon", "ebay", "aliexpress", "idealo", "trovaprezzi"],
+  "shops": ["google", "amazon", "ebay", "aliexpress", "idealo", "trovaprezzi", "subito", "vinted"],
   "workspace": "./lavoro",
   "_nota_chiave": "chiave via PHOTOFIND_LLM_KEY o portachiavi 'photofind-llm' (security add-generic-password -s photofind-llm -a api-key -w XXX)"
 }
