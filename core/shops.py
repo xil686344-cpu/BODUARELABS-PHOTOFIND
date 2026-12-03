@@ -15,6 +15,10 @@ SHOPS = {
                "https://www.idealo.it/risultati.html?q={q}"),
     "trovaprezzi": ("Trovaprezzi",
                     "https://www.trovaprezzi.it/categoria.aspx?libera={q}"),
+    "subito": ("Subito.it",
+               "https://www.subito.it/annunci-italia/vendita/usato/?q={q}"),
+    "vinted": ("Vinted",
+               "https://www.vinted.it/catalog?search_text={q}"),
 }
 
 
