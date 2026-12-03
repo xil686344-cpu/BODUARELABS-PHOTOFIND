@@ -1,0 +1,9 @@
+{
+  "provider": "ollama",
+  "model": "qwen2.5-vl:7b",
+  "max_tokens_risposta": 800,
+  "foto_max_px": 1024,
+  "shops": ["google", "amazon", "ebay", "aliexpress", "idealo", "trovaprezzi"],
+  "workspace": "./lavoro",
+  "_nota": "Ollama su 127.0.0.1:11434 con un modello vision: ollama pull qwen2.5-vl:7b (oppure llava:7b). Niente chiave."
+}
