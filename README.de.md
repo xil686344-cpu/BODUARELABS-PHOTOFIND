@@ -4,7 +4,7 @@
 
 ![PhotoFind: Foto rein, Produkt raus, E-Commerce-Suche per Klick](docs/screenshot-photofind-de.png)
 
-![demo](docs/demo.gif)
+![PhotoFind-Demo: öffnen, erkennen, suchen, Verlauf — Schritt für Schritt](docs/demo-photofind-de.gif)
 
 macOS-App, **die Produkte auf E-Commerce-Seiten per Foto findet**: Die KI-Vision erkennt den Artikel (Name, Marke, Schlüsselwörter), dann One-Klick-Suche auf Amazon, eBay, AliExpress, Google Shopping u.v.m. BoduareLabs ©. Läuft ab **Catalina (10.15)**. **Zuerst offline**: lokale Vision via Ollama, kein Konto.
 
