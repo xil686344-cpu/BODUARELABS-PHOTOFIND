@@ -10,7 +10,7 @@ DEFAULTS = {
     "model": "qwen2.5-vl:7b",  # modello vision (locale o cloud)
     "max_tokens_risposta": 800,
     "foto_max_px": 1024,  # ridimensiona con sips prima dell'invio
-    "shops": ["google", "amazon", "ebay", "aliexpress", "idealo", "trovaprezzi"],
+    "shops": ["google", "amazon", "ebay", "aliexpress", "idealo", "trovaprezzi", "subito", "vinted"],
     "workspace": "./lavoro",
 }
 
