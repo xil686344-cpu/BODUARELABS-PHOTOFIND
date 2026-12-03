@@ -11,6 +11,7 @@ DEFAULTS = {
     "max_tokens_risposta": 800,
     "foto_max_px": 1024,  # ridimensiona con sips prima dell'invio
     "shops": ["google", "amazon", "ebay", "aliexpress", "idealo", "trovaprezzi", "subito", "vinted"],
+    "custom_shops": [],  # [{"name": "Gumtree (UK)", "url": "https://...?q={q}"}]
     "workspace": "./lavoro",
 }
 
@@ -25,6 +26,14 @@ def load(path):
     os.makedirs("logs", exist_ok=True)
     cfg["workspace"] = ws
     return cfg
+
+
+def save(path, cfg):
+    """Salva la config su JSON (esclude le chiavi private con prefisso _)."""
+    pub = {k: v for k, v in cfg.items() if not k.startswith("_")}
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(pub, f, indent=2, ensure_ascii=False)
+        f.write("\n")
 
 
 def _keychain(service, account):
