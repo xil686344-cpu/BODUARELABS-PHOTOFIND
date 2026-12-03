@@ -6,7 +6,7 @@
 
 ![PhotoFind demo: open, identify, search, history — step by step](docs/demo-photofind-en.gif)
 
-macOS desktop app that **finds products on ecommerce sites from a photo**: AI vision identifies the item (name, brand, keywords), then one-click search on Amazon, eBay, AliExpress, Google Shopping and more. BoduareLabs ©. Runs on **Catalina (10.15)** and later. **Offline-first**: local vision via Ollama, no account.
+macOS desktop app that **finds products on ecommerce sites from a photo**: AI vision identifies the item (name, brand, keywords), then one-click search on Amazon, eBay, AliExpress, Google Shopping and more. BoduareLabs ©. Runs on **Catalina (10.15)** and later — including **Monterey (12)** on Mac Pro 2013 (Trashcan). **Offline-first**: local vision via Ollama, no account.
 
 *Window: photo + preview, identified product, shop buttons, local history (mockup faithful to the tkinter code).*
 
@@ -16,11 +16,11 @@ macOS desktop app that **finds products on ecommerce sites from a photo**: AI vi
 - 🧠 AI vision: local model (Ollama + `qwen2.5-vl`/`llava`) or cloud (Claude, OpenAI-compatible)
 - 🛒 One-click search on 6 shops: Google Shopping, Amazon.it, eBay.it, AliExpress, idealo.it, Trovaprezzi — or "open all" at once
 - 🕘 Local search history (JSON in `lavoro/`, max 200 entries)
-- 🐍 Stdlib Python 3.8 + tkinter only: zero dependencies, runs on Catalina
+- 🐍 Stdlib Python 3.8 + tkinter only: zero dependencies, runs on Catalina and Monterey (Mac Pro 2013 included)
 
 ## Requirements
 
-- macOS **Catalina (10.15)** or later, Python 3.8+
+- macOS **Catalina (10.15)** or later (**Monterey (12)** on Mac Pro 2013 included), Python 3.8+
 - Vision provider (pick one):
   - **Local (free, offline)**: [Ollama](https://ollama.com) + `ollama pull qwen2.5-vl:7b`
   - **Cloud (more accurate)**: Anthropic or OpenAI-compatible API key
@@ -71,6 +71,16 @@ Only public search URLs are opened in your browser — no accounts linked, no tr
 ## Privacy
 
 The photo is sent only to the provider chosen in config (local = stays on your Mac). Shops open as plain searches in your browser. Internal docs are in Italian (see `docs/VISIONE-LOCALE.md`).
+
+## Monterey on Mac Pro 2013 (Trashcan): TIPS and WORKAROUNDS
+
+Written for this Mac: **Mac Pro 2013 (MacPro6,1, Trashcan) — 6-core Xeon, 64 GB RAM, dual AMD FirePro D500 — running macOS Monterey (12.x)**, the last official macOS for this machine. Catalina is still supported: below are extra notes for Monterey.
+
+- **Right Python**: install 64-bit Intel Python 3.11/3.12 from python.org (NOT system Python, NOT ARM builds). Test: `python3 -c "import tkinter; print('ok')"`.
+- **Launch**: `python3 photofind.py` from Terminal. If the window stays blank, relaunch from Terminal to read the error.
+- **Local AI on CPU**: the D500s don't accelerate models — everything runs on the 6-core CPU. With 64 GB keep browser + model open: use 7B models (`ollama pull qwen2.5-vl:7b`); the first answer is slow, that's normal.
+- **Permissions**: on first launch allow Microphone/Full Disk Access in System Settings → Privacy & Security if requested.
+- **WORKAROUND for `.command` files**: files from GitHub lose the exec bit → `chmod +x *.command` before double-clicking.
 
 ## License
 
